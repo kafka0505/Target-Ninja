@@ -50,26 +50,7 @@ def main():
     )
     detector = vision.HandLandmarker.create_from_options(options)
 
-    # ---------------------------------------------------------
-    # ASSET LOADING & INSTRUCTIONS
-    # ---------------------------------------------------------
-    # Place your custom PNG assets in the 'assets' folder next to this script.
-    # The script expects the following files:
-    # 
-    # Whole fruits:
-    # - assets/banana.png
-    # - assets/apple.png
-    # - assets/orange.png
-    # - assets/mango.png
-    # - assets/grape.png
-    #
-    # Sliced fruits (Should be the fruit split apart in a single image):
-    # - assets/banana_sliced.png
-    # - assets/apple_sliced.png
-    # - assets/orange_sliced.png
-    # - assets/mango_sliced.png
-    # - assets/grape_sliced.png
-    # ---------------------------------------------------------
+   
     FRUIT_TYPES = ['banana', 'apple', 'orange', 'mango', 'grape']
     FRUIT_COLORS = {
         'banana': (255, 255, 0),
@@ -81,7 +62,7 @@ def main():
 
     assets = {}
     
-    # Automatically create the assets directory if it doesn't exist
+    # automatically create the assets directory if it doesn't exist
     os.makedirs("assets", exist_ok=True)
 
     for f_type in FRUIT_TYPES:
@@ -94,18 +75,18 @@ def main():
         try:
             if os.path.exists(whole_path):
                 whole_img = pygame.image.load(whole_path).convert_alpha()
-                # Scale images appropriately to ~100x100
+                # scale images appropriately to ~100x100
                 whole_img = pygame.transform.scale(whole_img, (100, 100))
             if os.path.exists(sliced_path):
                 sliced_img = pygame.image.load(sliced_path).convert_alpha()
-                # Scale sliced images appropriately
+                # scale sliced images appropriately
                 sliced_img = pygame.transform.scale(sliced_img, (120, 100))
         except Exception as e:
             print(f"Warning: Could not load images for {f_type}: {e}")
             
         assets[f_type] = {'whole': whole_img, 'sliced': sliced_img}
 
-    # Particle System for Visual Juice
+    # particle System for Visual Juice
     class Particle:
         def __init__(self, x, y, color):
             self.x = x
